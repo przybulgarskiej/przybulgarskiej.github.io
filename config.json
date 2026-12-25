@@ -17,6 +17,7 @@
   "kks": "KKSLECH.com"
  },
  "mecz": {
+  "data": "2026-12-17",
   "opis": "PKO BP Ekstraklasa · 17 grudnia",
   "gosp": "Wisła Płock",
   "g1": 1,
@@ -76,5 +77,22 @@
    "uam|piłkarki|prochwicz"
   ]
  ],
- "goatcounter": "przybulgarskiej"
+ "goatcounter": "przybulgarskiej",
+ "tematy_obok": [
+  {
+   "url": "https://weszlo.com/frederiksen-zdradzil-sekret-udanej-rundy-wskazal-rowniez-problem/",
+   "etykieta": "Frederiksen o rundzie",
+   "tez": []
+  },
+  {
+   "url": "https://weszlo.com/lech-poznan-wzmacnia-sztab-to-specjalista-z-anglii/",
+   "etykieta": "",
+   "tez": [
+    "https://www.meczyki.pl/newsy/pilka-nozna/spore-wzmocnienie-lecha-to-zrobilo-wrazenie-nasz-news/321276",
+    "https://www.meczyki.pl/newsy/pilka-nozna/lech-poznan-sciagnal-posilki-z-anglii-wzielo-z-zaskoczenia/321138",
+    "https://kkslech.com/2026/12/22/jay-eastoe-smith-w-sztabie-szkoleniowym-lecha-poznan/",
+    "https://www.lechpoznan.pl/aktualnosci,2,jay-eastoe-smith-dolacza-do-sztabu-pierwszej-druzyny,48732.html"
+   ]
+  }
+ ]
 }

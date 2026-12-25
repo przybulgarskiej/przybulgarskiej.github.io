@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Buduje stronę z dane.tsv, plotki.json i config.json do katalogu public/.
 Uruchom: python3 build.py   (obrazki podglądu wymagają biblioteki Pillow)"""
-import csv, hashlib, html, json, re, shutil, sys
+import csv, hashlib, html, json, os, re, shutil, sys
 from datetime import datetime, date
 from email.utils import format_datetime
 from pathlib import Path
@@ -33,7 +33,7 @@ for n, r in enumerate(D, 2):
 D.sort(key=lambda r: r['dt'], reverse=True)  # sortowanie stabilne: przy tej samej dacie kolejność z pliku
 PO = {r['url']: r for r in D}
 akt = datetime.strptime(C['aktualizacja'], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
-dzis = datetime.now(TZ).date()
+dzis = date.fromisoformat(os.environ['DZIS']) if os.environ.get('DZIS') else datetime.now(TZ).date()  # DZIS=RRRR-MM-DD: podgląd innego dnia
 
 # Statystyki: GoatCounter, bez plików cookie. Pusty kod w config.json = brak statystyk.
 KOD = C.get('goatcounter', '')
@@ -113,12 +113,34 @@ def pozw(r):
 def kolumna(id, n, l, f, extra='', kl=''): return f'<section class="k{kl}" id="{id}"><h2>{n} <span>{len(l)}</span></h2>{extra}<ul>{"".join(map(f, l))}</ul><button class="wiecej" hidden></button></section>'
 
 m, t = C['mecz'], C['temat']; T = PO[t['url']]; tez = [PO[u] for u in t['tez']]
-nz = len({x['z'] for x in [T, *tez]}); nm = 1 + len(tez)
-term = ''.join(f'<li><b>{e(k)}</b><span>{e(x)}</span></li>' for d, k, x in C['terminarz'] if date.fromisoformat(d) >= dzis)
-mat = 'materiał' if nm == 1 else 'materiały' if nm < 5 else 'materiałów'
-hero = f'''<section class="hero"><div class="w"><div class="mecz"><small>Ostatni mecz · {e(m['opis'])}</small><div><div class="c r"><span>{e(m['gosp'])}</span><span>{m['g1']}</span></div><div class="c"><span>{e(m['gosc'])}</span><span>{m['g2']}</span></div></div><ul><li><small>{e(m['komentarz'])}</small></li>{term}</ul></div>
-<article class="temat"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="c n">Temat dnia</span><span class="m">{nm} {mat} z {nz} {'źródła' if nz == 1 else 'źródeł'}</span></div><h1><a href="{e(T['url'])}">{e(T['tytul'])}</a></h1><div class="m"><b>{e(T['z'])}</b> · {T['kiedy']}</div><p>{e(t['opis'])}</p>
-<div class="tez"><span class="m"><b>Piszą też</b></span>{''.join(f'<a href="{e(x["url"])}"><b>{e(x["z"])}</b><span>{e(x["tytul"])}</span></a>' for x in tez)}</div></article></div></section>'''
+def ile_mat(l):
+    n, z = len(l), len({x['z'] for x in l})
+    return f"{n} {'materiał' if n == 1 else 'materiały' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else 'materiałów'} z {z} {'źródła' if z == 1 else 'źródeł'}"
+temat = f'''<article class="temat"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="c n">Temat dnia</span><span class="m">{ile_mat([T, *tez])}</span></div><h1><a href="{e(T['url'])}">{e(T['tytul'])}</a></h1><div class="m"><b>{e(T['z'])}</b> · {T['kiedy']}</div><p>{e(t['opis'])}</p>
+{'<div class="tez"><span class="m"><b>Piszą też</b></span>' + ''.join(f'<a href="{e(x["url"])}"><b>{e(x["z"])}</b><span>{e(x["tytul"])}</span></a>' for x in tez) + '</div>' if tez else ''}</article>'''
+# Mniejsze tematy: najwyżej dwa, nie starsze niż 3 dni.
+def mini(x):
+    P = PO[x['url']]; et = ile_mat([P, *(PO[u] for u in x['tez'])]) if x.get('tez') else x.get('etykieta', '')
+    return f'<article class="mini">{f"""<span class="m">{e(et)}</span>""" if et else ""}<h2><a href="{e(P["url"])}">{e(P["tytul"])}</a></h2><span class="m"><b>{e(P["z"])}</b> · {P["kiedy"]}</span></article>'
+obok = [x for x in C.get('tematy_obok', []) if x['url'] != t['url'] and (dzis - PO[x['url']]['dt'].date()).days <= 3][:2]
+nast = [x for x in C['terminarz'] if date.fromisoformat(x[0]) >= dzis]
+term = ''.join(f'<li><b>{e(k)}</b><span>{e(x)}</span></li>' for d, k, x in nast[:4])
+po_meczu = (dzis - date.fromisoformat(m['data'])).days
+# Co prowadzi na górze: wynik (do 2 dni po meczu), mecz (w dniu meczu) albo tematy z mediów (wszystkie inne dni).
+widok = 'wynik' if po_meczu == 0 else 'mecz' if nast and nast[0][0] == dzis.isoformat() else 'wynik' if 0 < po_meczu <= 2 else 'tematy'
+if widok == 'wynik':
+    hero = f'''<section class="hero"><div class="w"><div class="mecz"><small>Ostatni mecz · {e(m['opis'])}</small><div><div class="c{'' if 'Lech' in m['gosp'] else ' r'}"><span>{e(m['gosp'])}</span><span>{m['g1']}</span></div><div class="c{'' if 'Lech' in m['gosc'] else ' r'}"><span>{e(m['gosc'])}</span><span>{m['g2']}</span></div></div><ul><li><small>{e(m['komentarz'])}</small></li>{term}</ul></div>
+{temat}</div></section>'''
+elif widok == 'mecz':
+    ryw, gdzie = nast[0][2].rsplit(', ', 1); L = '<div class="c"><span>Lech Poznań</span></div>'; X = f'<div class="c r"><span>{e(ryw)}</span></div>'
+    hero = f'''<section class="hero"><div class="w"><div class="mecz"><small>Dziś mecz, {e(gdzie)}</small><div>{L + X if gdzie == 'u siebie' else X + L}</div><div class="c godz"><span>{e(nast[0][1].split(', ')[1])}</span></div><ul><li><small>Kolejne mecze:</small></li>{''.join(f'<li><b>{e(k)}</b><span>{e(x)}</span></li>' for d, k, x in nast[1:4])}</ul></div>
+{temat}</div></section>'''
+else:
+    ile = (date.fromisoformat(nast[0][0]) - dzis).days if nast else 0
+    belka = (f'<b class="c">{"Jutro mecz" if ile == 1 else f"{ile} dni do meczu"}</b>' + ''.join(f'<span><b>{e(k)}</b> {e(x)}</span>' for d, k, x in nast[:2])) if nast else ''
+    hero = f'''<section class="hero hB"><div class="w{'' if obok else ' sam'}">{temat}{'<div class="obok">' + ''.join(map(mini, obok)) + '</div>' if obok else ''}
+<div class="belka">{belka}<small>Ostatnio: {e(m['gosp'])} {m['g1']}:{m['g2']} {e(m['gosc'])}, {e(m['opis'].split(' · ')[-1])}</small></div></div></section>'''
+print('Góra strony:', widok, '| mniejsze tematy:', len(obok))
 filt = '<div class="w" style="padding-top:28px"><div class="f" hidden><button data-f="all" aria-pressed="true">Wszystko · %d</button>%s</div></div>' % (len(D), ''.join(f'<button data-f="{k}" aria-pressed="false">{e(n)} · {sum(k in r["t"].split() for r in D)}</button>' for k, n, _ in C['tematy']))
 kol = '<main class="w kol">' + kolumna('media', 'W mediach', [r for r in D if r['typ'] == 'artykul'], poz) + kolumna('wideo', 'Wideo i podcasty', [r for r in D if r['typ'] in ('wideo', 'podcast')], pozw, '<img src="static/stadion.jpg" alt="" width="960" height="540">', ' d') + kolumna('klub', 'Z klubu', [r for r in D if r['typ'] == 'klub'], poz) + '</main>'
 def skrot(k, n):

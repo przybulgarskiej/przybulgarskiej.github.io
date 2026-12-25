@@ -56,3 +56,10 @@ button{font:600 15px/1.2 Barlow,sans-serif;cursor:pointer}
 .jeden{background:var(--blue);color:#fff}.jeden .w{padding-block:56px 60px;display:grid;gap:18px;justify-items:start}.jeden h1{font-size:clamp(38px,6vw,60px);max-width:22ch;font-weight:800}.jeden .m{color:#cfe0ff;font-size:17px}
 .btn{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:18px;padding:14px 22px;border-radius:8px}.btn:hover{text-decoration:none;background:#dce8ff}
 .dalej{padding-block:36px 48px;display:grid;gap:16px}.dalej h2{font-size:32px}
+
+.hB .w{display:grid;grid-template-columns:1.75fr 1fr;gap:22px;align-items:stretch;padding-block:36px 26px}.hB .w.sam{grid-template-columns:1fr}.hB .temat h1{font-size:46px}.hB .temat p{font-size:18px}
+.obok{display:grid;gap:22px}.mini{background:#fff;color:var(--ink);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;justify-content:center;box-shadow:0 20px 50px rgba(3,20,60,.35)}.mini h2{font-size:28px}
+.belka{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 32px;align-items:baseline;padding-top:6px}.belka .c{font-size:26px;font-weight:800}.belka small{font-size:15px;color:#cfe0ff;margin-left:auto}
+.mecz .godz{font-size:72px;line-height:1}
+@media(max-width:860px){.hB .w{grid-template-columns:1fr;gap:14px;padding-block:22px}.hB .temat{padding:20px}.hB .temat h1{font-size:34px}.obok{gap:14px}.mini{padding:16px 20px;gap:6px}.mini h2{font-size:23px}.belka{flex-direction:column}.belka small{margin-left:0}}
+@media(min-width:861px){.mini:only-child h2{font-size:38px}}
