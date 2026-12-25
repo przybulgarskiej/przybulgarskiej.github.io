@@ -155,9 +155,9 @@ pasek = f'<div class="w"><section class="pasek" id="plotki"><div class="gl"><h2>
 def odtwarzacz(u):
     if m := re.search(r'(?:youtube[.]com/watch[?]v=|youtu[.]be/)([\w-]{11})', u): return f'https://www.youtube-nocookie.com/embed/{m[1]}'
 def rozmowa(x):
-    d = date.fromisoformat(x['data']); o = odtwarzacz(x['url'])
-    ekran = f'<iframe src="{e(o)}" title="{e(x["gosc"])}, rozmawia {e(x["prowadzi"])}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' if o else f'<a class="ekran" href="{e(x["url"])}"><span class="gr">{GRA}</span><span class="c kto">{e(x.get("haslo") or x["gosc"])}</span><span class="gdzie">Obejrzyj w {e(x["zrodlo"])}</span></a>'
-    return f'''<article class="rz">{ekran}<h3><a href="{e(x['url'])}">{e(x['gosc'])}</a></h3><span class="pr">rozmawia {e(x['prowadzi'])}</span><p>{e(x['opis'])}</p><span class="m">{e(x['zrodlo'])} · {d.day} {MIES[d.month-1]}{f' {d.year}' if d.year != dzis.year else ''} · {e(x['czas'])}</span></article>'''
+    d = date.fromisoformat(x['data']); o = odtwarzacz(x['url']); kto = f'rozmawia {x["prowadzi"]}' if x.get('prowadzi') else x['cykl']
+    ekran = f'<iframe src="{e(o)}" title="{e(x["gosc"])}, {e(kto)}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' if o else f'<a class="ekran" href="{e(x["url"])}"><span class="gr">{GRA}</span><span class="c kto">{e(x.get("haslo") or x["gosc"])}</span><span class="gdzie">Obejrzyj w {e(x["zrodlo"])}</span></a>'
+    return f'''<article class="rz">{ekran}<h3><a href="{e(x['url'])}">{e(x['gosc'])}</a></h3><span class="pr">{e(kto)}</span><p>{e(x['opis'])}</p><span class="m">{e(x['zrodlo'])} · {d.day} {MIES[d.month-1]}{f' {d.year}' if d.year != dzis.year else ''} · {e(x['czas'])}</span></article>'''
 RZ = sorted(json.loads((R/'rozmowy.json').read_text(encoding='utf-8')), key=lambda x: x['data'], reverse=True)[:3]
 rozmowy = f'<div class="w"><section id="rozmowy"><h2 class="rh">Rozmowy o Lechu</h2><div class="rzs">{"".join(map(rozmowa, RZ))}</div></section></div>' if RZ else ''
 
