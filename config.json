@@ -1,0 +1,89 @@
+{
+ "nazwa": "Przy Bułgarskiej",
+ "adres": "https://przybulgarskiej.github.io/",
+ "opis": "Wszystko, co piszą i mówią o Lechu Poznań: media, wideo, podcasty, klub i plotki transferowe w jednym miejscu.",
+ "x": "",
+ "facebook": "",
+ "kontakt": "",
+ "plotki_na_gorze": [
+  [
+   "2026-12-18",
+   "2027-01-30"
+  ],
+  [
+   "2027-05-23",
+   "2027-07-20"
+  ]
+ ],
+ "aktualizacja": "2026-12-25 16:15",
+ "zrodla": {
+  "lech": "lechpoznan.pl",
+  "lechtv": "Lech TV",
+  "sf": "SportoweFakty",
+  "mz": "Meczyki",
+  "wsz": "Weszło",
+  "epo": "ePoznań",
+  "pe": "Poznański Express",
+  "kks": "KKSLECH.com"
+ },
+ "mecz": {
+  "opis": "PKO BP Ekstraklasa · 17 grudnia",
+  "gosp": "Wisła Płock",
+  "g1": 1,
+  "gosc": "Lech Poznań",
+  "g2": 1,
+  "komentarz": "Lech zimuje jako lider. Najbliższe mecze:"
+ },
+ "terminarz": [
+  [
+   "2027-01-21",
+   "21 sty, 21:00",
+   "SCU Torreense, u siebie"
+  ],
+  [
+   "2027-01-28",
+   "28 sty, 21:00",
+   "OFI Kreta, na wyjeździe"
+  ],
+  [
+   "2027-01-31",
+   "31 sty, 17:30",
+   "Wieczysta Kraków, u siebie"
+  ],
+  [
+   "2027-02-06",
+   "6 lut, 20:15",
+   "Piast Gliwice, na wyjeździe"
+  ]
+ ],
+ "temat": {
+  "url": "https://www.meczyki.pl/newsy/pilka-nozna/media-obronca-na-celowniku-lecha-konkretne-zainteresowanie/321340",
+  "opis": "Klub mówi wprost, że zimą szuka środkowego obrońcy. Teraz padło nazwisko: Andrej Djurić z Malmö FF.",
+  "tez": [
+   "https://sportowefakty.wp.pl/pilka-nozna/1290755/lech-ruszy-zima-na-zakupy-dyrektor-mowi-wprost",
+   "https://www.meczyki.pl/newsy/pilka-nozna/te-pozycje-chce-wzmocnic-lech-priorytet-na-zimowe-okienko-szukamy-zawodnika/321200"
+  ]
+ },
+ "tematy": [
+  [
+   "tr",
+   "Transfery",
+   "transfer|odejdzie|zakupy|celowniku|wzmocnić|yegbe|walemark|chętny|sprzedał|z rosji|wyjazd|wyjeździe|rozchwytywany|chce zagrać|ws\\. gwiazdy"
+  ],
+  [
+   "le",
+   "Liga Europy",
+   "lidze europy|ligi europy|ferencv|węgrzy|euroclub|wyjście z grupy|borbély|z europy"
+  ],
+  [
+   "ak",
+   "Akademia",
+   "akademi|talent|perłę|winter cup|młodzi lechici|wychowanek"
+  ],
+  [
+   "ko",
+   "Sekcja kobieca",
+   "uam|piłkarki|prochwicz"
+  ]
+ ]
+}
