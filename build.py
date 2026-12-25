@@ -66,11 +66,14 @@ def strona(tytul, opis, tresc, g='', sciezka='', obraz='static/og.jpg', index=Tr
 <meta property="og:title" content="{e(tytul)}"><meta property="og:description" content="{e(opis)}">
 <meta property="og:url" content="{BAZA}{sciezka}"><meta property="og:image" content="{BAZA}{obraz}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="{g}static/ikona.png">
+<link rel="icon" href="{g}favicon.ico?v={wersja("favicon.ico")}" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="{g}static/ikona.png?v={wersja("ikona.png")}">
+<link rel="apple-touch-icon" href="{g}static/apple-touch-icon.png?v={wersja("apple-touch-icon.png")}">
+<link rel="manifest" href="{g}manifest.webmanifest"><meta name="theme-color" content="#0b47a8">
 <link rel="stylesheet" href="{g}static/styl.css?v={wersja("styl.css")}">
 </head>
 <body>
-<header class="gora"><div class="w"><a class="logo" href="{g or './'}"><b>PB</b>{e(C['nazwa'])}</a>
+<header class="gora"><div class="w"><a class="logo" href="{g or './'}"><img src="{g}static/ikona.svg" width="40" height="40" alt="">{e(C['nazwa'])}</a>
 <nav><a href="{g}#media">Media</a><a href="{g}#wideo">Wideo i podcasty</a><a href="{g}#klub">Klub</a><a href="{g}plotki/">Plotki</a><a href="{g}feed.xml">RSS</a></nav></div></header>
 {tresc}
 <footer class="stopka"><div class="w"><p>Niezależny serwis kibicowski, niezwiązany z KKS Lech Poznań S.A. ani z wydawcami. Pokazujemy tytuły i linki, pełne teksty zostają u autorów. {STAT_OPIS}{kon}</p>
@@ -150,7 +153,7 @@ pasek = f'<div class="w"><section class="pasek" id="plotki"><div class="gl"><h2>
 
 def rss(tyt, opis, plik, wpisy):
     x = ''.join(f'<item><title>{e(a)}</title><link>{e(l)}</link><guid isPermaLink="false">{g}</guid><pubDate>{format_datetime(d)}</pubDate><description>{e(o)}</description></item>\n' for a, l, g, d, o in wpisy)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{e(tyt)}</title><link>{BAZA}</link><description>{e(opis)}</description><language>pl</language><lastBuildDate>{format_datetime(akt)}</lastBuildDate><atom:link href="{BAZA}{plik}" rel="self" type="application/rss+xml"/>\n{x}</channel></rss>\n'
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{e(tyt)}</title><link>{BAZA}</link><description>{e(opis)}</description><language>pl</language><lastBuildDate>{format_datetime(akt)}</lastBuildDate><image><url>{BAZA}static/ikona.png</url><title>{e(tyt)}</title><link>{BAZA}</link></image><atom:link href="{BAZA}{plik}" rel="self" type="application/rss+xml"/>\n{x}</channel></rss>\n'
 
 def obrazki():
     try: from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -161,7 +164,7 @@ def obrazki():
         im = tlo.copy(); d = ImageDraw.Draw(im)
         for n in range(92, 47, -4):
             f = F(n); w, l = [], ''
-            for s in tekst.split():
+            for s in tekst.split(' '):
                 if l and d.textlength(l + ' ' + s, font=f) > 1070: w.append(l); l = s
                 else: l = (l + ' ' + s).strip()
             w.append(l)
@@ -171,7 +174,7 @@ def obrazki():
         d.rounded_rectangle((64, 520, 124, 580), 10, fill='white'); d.text((94, 550), 'PB', font=F(34), fill='#0b47a8', anchor='mm')
         d.text((144, 550), C['nazwa'], font=F(40), fill='white', anchor='lm'); d.text((1136, 550), dol, font=F(32), fill='#dce8ff', anchor='rm')
         im.save(plik, quality=84)
-    rys('Wszystko, co piszą i mówią o Lechu', 'media · wideo · podcasty', OUT/'static/og.jpg')
+    rys('Wszystko, co piszą i\u00a0mówią\u00a0o\u00a0Lechu', 'media · wideo · podcasty', OUT/'static/og.jpg')
     rys('Plotki transferowe: kto przyjdzie, kto odejdzie', PL['okno'], OUT/'static/og-plotki.jpg')
     for r in D: rys(r['tytul'], r['z'], OUT/f'm/{r["pid"]}/og.jpg')
     return True
@@ -191,6 +194,8 @@ W('feed-plotki.xml', rss(C['nazwa'] + ': plotki transferowe', 'Plotki o Lechu z 
 W('dane.json', json.dumps([{k: r[k] for k in ('pid', 'data', 'godzina', 'z', 'typ', 'tytul', 'url')} for r in D], ensure_ascii=False))
 W('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {BAZA}sitemap.xml\n')
 W('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{BAZA}</loc></url><url><loc>{BAZA}plotki/</loc></url></urlset>\n')
+shutil.copy(R/'static/favicon.ico', OUT/'favicon.ico')
+W('manifest.webmanifest', json.dumps({'name': C['nazwa'], 'short_name': C['nazwa'], 'lang': 'pl', 'start_url': './', 'display': 'browser', 'background_color': '#ffffff', 'theme_color': '#0b47a8', 'icons': [{'src': 'static/ikona.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'static/ikona-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, ensure_ascii=False))
 W('.nojekyll', '')
 o = obrazki()
 print(f'OK: {len(D)} pozycji, obrazki: {o}')
