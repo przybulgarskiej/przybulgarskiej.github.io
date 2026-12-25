@@ -69,3 +69,5 @@ button{font:600 15px/1.2 Barlow,sans-serif;cursor:pointer}
 .rz h3{font-size:28px}.rz .pr{font-weight:600;color:var(--mute)}
 .ekran{position:relative;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:18px;background:linear-gradient(180deg,rgba(11,71,168,.5),rgba(6,20,58,.94)),url(stadion.jpg) center/cover}.kto{font-size:34px;font-weight:800}
 .gr{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}.gr path{fill:var(--blue)}
+.ekran{flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.ekran .kto{font-size:44px;line-height:1;order:-1}.ekran .gr{position:static;width:60px;height:60px;transition:transform .15s}.ekran .gr svg{width:28px;height:28px}.ekran:hover{color:#fff;text-decoration:none}.ekran:hover .gr{transform:scale(1.08)}.gdzie{font-weight:600;color:#cfe0ff}
+.ekran .gr{flex:none}@media(min-width:760px) and (max-width:1050px){.ekran{gap:6px;padding:10px}.ekran .kto{font-size:30px}.ekran .gr{width:44px;height:44px}.ekran .gr svg{width:22px;height:22px}.gdzie{font-size:14px}}
