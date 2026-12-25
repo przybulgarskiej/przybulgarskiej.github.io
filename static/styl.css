@@ -64,3 +64,12 @@ button{font:600 15px/1.2 Barlow,sans-serif;cursor:pointer}
 @media(max-width:860px){.hB .w{grid-template-columns:1fr;gap:14px;padding-block:22px}.hB .temat{padding:20px}.hB .temat h1{font-size:34px}.obok{gap:14px}.mini{padding:16px 20px;gap:6px}.mini h2{font-size:23px}.belka{flex-direction:column}.belka small{margin-left:0}}
 @media(min-width:861px){.mini:only-child h2{font-size:38px}}
 .tu{border-top:1px solid var(--line);padding-top:10px;line-height:1.7}.tu a{color:var(--blue);font-weight:700}
+.rh{font-size:34px;margin-bottom:18px}.rzs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;margin-bottom:56px}
+.rz{display:grid;gap:8px;align-content:start}.rz>b{font-size:18px;line-height:1.35}.rz:hover{text-decoration:none}
+.ekran{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:20px;margin-bottom:4px;background:linear-gradient(180deg,rgba(11,71,168,.5),rgba(6,20,58,.94)),url(stadion.jpg) 0 40%/190%}
+.rz:nth-child(2) .ekran{background-position:0 0,55% 30%}.rz:nth-child(3) .ekran{background-position:0 0,100% 55%}
+.kto{font-size:44px;font-weight:800;line-height:1}.pr{font-size:16px;font-weight:600;color:#cfe0ff}
+.gr{position:absolute;top:18px;left:20px;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;transition:transform .15s}.rz:hover .gr{transform:scale(1.1)}
+.cz{position:absolute;top:28px;right:20px;font-size:15px;font-weight:700;background:rgba(6,20,58,.75);padding:5px 10px;border-radius:6px}
+.gr path{fill:var(--blue)}
+@media(min-width:760px){.rzs{grid-template-columns:repeat(3,1fr)}}@media(min-width:760px) and (max-width:1050px){.kto{font-size:34px}.ekran{padding:16px}.gr{top:14px;left:16px;width:44px;height:44px}.cz{top:20px;right:14px;font-size:13px}}

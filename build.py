@@ -151,6 +151,13 @@ def skrot(k, n):
     return f'<div><h3>{n}</h3><ul>' + ''.join(f'<li><a href="{e(p["url"])}"><b>{e(p["kto"])}</b><span class="m">{e(p["skad"])}</span></a><span class="znak {p["moc"]}">{ZN[p["moc"]]}</span></li>' for p in l) + '</ul></div>'
 pasek = f'<div class="w"><section class="pasek" id="plotki"><div class="gl"><h2>Plotki transferowe</h2><a href="plotki/">Wszystkie plotki ({len(PL["plotki"])})</a></div><div class="dwa">{skrot("przyjdzie", "Kto przyjdzie?")}{skrot("odejdzie", "Kto odejdzie?")}</div></section></div>'
 
+# Rozmowy: duże kafelki na dole, trzy najnowsze z rozmowy.json. Własna grafika, bez cudzych miniatur.
+def rozmowa(x):
+    d = date.fromisoformat(x['data']); im, nz = x['gosc'].rsplit(' ', 1)
+    return f'''<a class="rz" href="{e(x['url'])}"><span class="ekran"><span class="gr">{GRA}</span><span class="cz">{e(x['czas'])}</span><span class="c kto">{e(im)}<br>{e(nz)}</span><span class="pr">rozmawia {e(x['prowadzi'])}</span></span><b>{e(x['opis'])}</b><span class="m">{e(x['zrodlo'])} · {d.day} {MIES[d.month-1]}{f' {d.year}' if d.year != dzis.year else ''}</span></a>'''
+RZ = sorted(json.loads((R/'rozmowy.json').read_text(encoding='utf-8')), key=lambda x: x['data'], reverse=True)[:3]
+rozmowy = f'<div class="w"><section id="rozmowy"><h2 class="rh">Rozmowy o Lechu</h2><div class="rzs">{"".join(map(rozmowa, RZ))}</div></section></div>' if RZ else ''
+
 def rss(tyt, opis, plik, wpisy):
     x = ''.join(f'<item><title>{e(a)}</title><link>{e(l)}</link><guid isPermaLink="false">{g}</guid><pubDate>{format_datetime(d)}</pubDate><description>{e(o)}</description></item>\n' for a, l, g, d, o in wpisy)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{e(tyt)}</title><link>{BAZA}</link><description>{e(opis)}</description><language>pl</language><lastBuildDate>{format_datetime(akt)}</lastBuildDate><image><url>{BAZA}static/ikona.png</url><title>{e(tyt)}</title><link>{BAZA}</link></image><atom:link href="{BAZA}{plik}" rel="self" type="application/rss+xml"/>\n{x}</channel></rss>\n'
@@ -182,7 +189,7 @@ def obrazki():
 shutil.rmtree(OUT, ignore_errors=True); OUT.mkdir()
 shutil.copytree(R/'static', OUT/'static'); shutil.copytree(R/'fonts', OUT/'fonts', ignore=shutil.ignore_patterns('*.ttf'))
 W = lambda p, s: ((OUT/p).parent.mkdir(parents=True, exist_ok=True), (OUT/p).write_text(s, encoding='utf-8'))
-W('index.html', strona(f'{C["nazwa"]}: wszystko o Lechu Poznań', C['opis'], hero + filt + kol + pasek, js=True))
+W('index.html', strona(f'{C["nazwa"]}: wszystko o Lechu Poznań', C['opis'], hero + filt + kol + pasek + rozmowy, js=True))
 W('plotki/index.html', strona(f'Plotki transferowe Lecha Poznań, {PL["okno"]}', 'Kto może przyjść do Lecha, kto odejść i kto o tym pisze.', sekcja_plotek('h1'), '../', 'plotki/', 'static/og-plotki.jpg', js=True))
 for r in D:
     inne = ''.join(poz(x) for x in [x for x in D if x is not r][:6])
