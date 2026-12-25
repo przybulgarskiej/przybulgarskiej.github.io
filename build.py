@@ -35,6 +35,13 @@ PO = {r['url']: r for r in D}
 akt = datetime.strptime(C['aktualizacja'], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
 dzis = datetime.now(TZ).date()
 
+# Statystyki: GoatCounter, bez plików cookie. Pusty kod w config.json = brak statystyk.
+KOD = C.get('goatcounter', '')
+STAT_OPIS = 'Nie używamy plików cookie. Odwiedziny liczymy anonimowo w GoatCounter.' if KOD else 'Nie używamy plików cookie ani statystyk.'
+STAT = f'''<script>document.querySelectorAll('a[href^="http"]').forEach(function(a){{if(a.host!==location.host)a.setAttribute('data-goatcounter-click','wyjscie/'+a.host.replace(/^www[.]/,''))}})</script>
+<script data-goatcounter="https://{e(KOD)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+''' if KOD else ''
+
 def strona(tytul, opis, tresc, g='', sciezka='', obraz='static/og.jpg', index=True, js=False):
     rob = '' if index else '<meta name="robots" content="noindex,follow">\n'
     soc = ''.join(f'<a href="{e(C[k])}">{n}</a>' for k, n in (('x', 'X'), ('facebook', 'Facebook')) if C[k])
@@ -60,10 +67,10 @@ def strona(tytul, opis, tresc, g='', sciezka='', obraz='static/og.jpg', index=Tr
 <header class="gora"><div class="w"><a class="logo" href="{g or './'}"><b>PB</b>{e(C['nazwa'])}</a>
 <nav><a href="{g}#media">Media</a><a href="{g}#wideo">Wideo i podcasty</a><a href="{g}#klub">Klub</a><a href="{g}plotki/">Plotki</a><a href="{g}feed.xml">RSS</a></nav></div></header>
 {tresc}
-<footer class="stopka"><div class="w"><p>Niezależny serwis kibicowski, niezwiązany z KKS Lech Poznań S.A. ani z wydawcami. Pokazujemy tytuły i linki, pełne teksty zostają u autorów. Nie używamy plików cookie ani statystyk.{kon}</p>
+<footer class="stopka"><div class="w"><p>Niezależny serwis kibicowski, niezwiązany z KKS Lech Poznań S.A. ani z wydawcami. Pokazujemy tytuły i linki, pełne teksty zostają u autorów. {STAT_OPIS}{kon}</p>
 <div><a href="{g}feed.xml">RSS: wszystko</a><a href="{g}feed-plotki.xml">RSS: plotki</a>{soc}</div></div></footer>
 {f'<script src="{g}static/filtry.js"></script>' if js else ''}
-</body>
+{STAT}</body>
 </html>
 '''
 
