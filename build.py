@@ -37,7 +37,7 @@ dzis = date.fromisoformat(os.environ['DZIS']) if os.environ.get('DZIS') else dat
 
 # Statystyki: GoatCounter, bez plików cookie. Pusty kod w config.json = brak statystyk.
 KOD = C.get('goatcounter', '')
-STAT_OPIS = 'Nie używamy plików cookie. Odwiedziny liczymy anonimowo w GoatCounter.' if KOD else 'Nie używamy plików cookie ani statystyk.'
+STAT_OPIS = 'Sami nie używamy plików cookie' + ('. Odwiedziny liczymy anonimowo w GoatCounter.' if KOD else ' ani statystyk.') + ' Filmy w „Rozmowach o Lechu” wyświetlają odtwarzacze YouTube i TVP, które mogą zapisywać własne pliki.'
 STAT = f'''<script>document.querySelectorAll('a[href^="http"]').forEach(function(a){{if(a.host!==location.host)a.setAttribute('data-goatcounter-click','wyjscie/'+a.host.replace(/^www[.]/,''))}})</script>
 <script data-goatcounter="https://{e(KOD)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ''' if KOD else ''
@@ -151,10 +151,14 @@ def skrot(k, n):
     return f'<div><h3>{n}</h3><ul>' + ''.join(f'<li><a href="{e(p["url"])}"><b>{e(p["kto"])}</b><span class="m">{e(p["skad"])}</span></a><span class="znak {p["moc"]}">{ZN[p["moc"]]}</span></li>' for p in l) + '</ul></div>'
 pasek = f'<div class="w"><section class="pasek" id="plotki"><div class="gl"><h2>Plotki transferowe</h2><a href="plotki/">Wszystkie plotki ({len(PL["plotki"])})</a></div><div class="dwa">{skrot("przyjdzie", "Kto przyjdzie?")}{skrot("odejdzie", "Kto odejdzie?")}</div></section></div>'
 
-# Rozmowy: duże kafelki na dole, trzy najnowsze z rozmowy.json. Własna grafika, bez cudzych miniatur.
+# Rozmowy: trzy najnowsze z rozmowy.json, w oficjalnym odtwarzaczu YouTube albo TVP (z ich miniaturą). Inne źródło: własna grafika.
+def odtwarzacz(u):
+    if m := re.search(r'(?:youtube[.]com/watch[?]v=|youtu[.]be/)([\w-]{11})', u): return f'https://www.youtube-nocookie.com/embed/{m[1]}'
+    if m := re.search(r'sport[.]tvp[.]pl/(\d+)/', u): return f'https://smartapp-tvplayer3-prod.tvp.pl/releases/tvplayer3/default/embed.html?ID={m[1]}&autoplay=false'
 def rozmowa(x):
-    d = date.fromisoformat(x['data']); im, nz = x['gosc'].rsplit(' ', 1)
-    return f'''<a class="rz" href="{e(x['url'])}"><span class="ekran"><span class="gr">{GRA}</span><span class="cz">{e(x['czas'])}</span><span class="c kto">{e(im)}<br>{e(nz)}</span><span class="pr">rozmawia {e(x['prowadzi'])}</span></span><b>{e(x['opis'])}</b><span class="m">{e(x['zrodlo'])} · {d.day} {MIES[d.month-1]}{f' {d.year}' if d.year != dzis.year else ''}</span></a>'''
+    d = date.fromisoformat(x['data']); im, nz = x['gosc'].rsplit(' ', 1); o = odtwarzacz(x['url'])
+    ekran = f'<iframe src="{e(o)}" title="{e(x["gosc"])}, rozmawia {e(x["prowadzi"])}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' if o else f'<a class="ekran" href="{e(x["url"])}"><span class="gr">{GRA}</span><span class="c kto">{e(im)}<br>{e(nz)}</span></a>'
+    return f'''<article class="rz">{ekran}<h3><a href="{e(x['url'])}">{e(x['gosc'])}</a></h3><span class="pr">rozmawia {e(x['prowadzi'])}</span><p>{e(x['opis'])}</p><span class="m">{e(x['zrodlo'])} · {d.day} {MIES[d.month-1]}{f' {d.year}' if d.year != dzis.year else ''} · {e(x['czas'])}</span></article>'''
 RZ = sorted(json.loads((R/'rozmowy.json').read_text(encoding='utf-8')), key=lambda x: x['data'], reverse=True)[:3]
 rozmowy = f'<div class="w"><section id="rozmowy"><h2 class="rh">Rozmowy o Lechu</h2><div class="rzs">{"".join(map(rozmowa, RZ))}</div></section></div>' if RZ else ''
 
