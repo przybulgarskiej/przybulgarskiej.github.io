@@ -73,3 +73,4 @@ button{font:600 15px/1.2 Barlow,sans-serif;cursor:pointer}
 .cz{position:absolute;top:28px;right:20px;font-size:15px;font-weight:700;background:rgba(6,20,58,.75);padding:5px 10px;border-radius:6px}
 .gr path{fill:var(--blue)}
 @media(min-width:760px){.rzs{grid-template-columns:repeat(3,1fr)}}@media(min-width:760px) and (max-width:1050px){.kto{font-size:34px}.ekran{padding:16px}.gr{top:14px;left:16px;width:44px;height:44px}.cz{top:20px;right:14px;font-size:13px}}
+@media(min-width:760px) and (max-width:1050px){.ekran{aspect-ratio:1/1}}@media(max-width:759px){.ekran{aspect-ratio:16/10;min-height:215px}}
