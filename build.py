@@ -42,11 +42,17 @@ STAT = f'''<script>document.querySelectorAll('a[href^="http"]').forEach(function
 <script data-goatcounter="https://{e(KOD)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ''' if KOD else ''
 
+# Skrót treści w adresie: po zmianie wyglądu przeglądarka nie użyje starego pliku z pamięci.
+def wersja(plik): return hashlib.sha1((Path('static') / plik).read_bytes()).hexdigest()[:8]
+# Linki do źródeł, RSS i profili otwierają się w nowej karcie; menu serwisu zostaje w tej samej.
+def nowe_karty(h):
+    return re.sub(r'<a (?=[^>]*href="(?:https?://|[^"]*feed[^"]*[.]xml"))(?![^>]*target=)', '<a target="_blank" rel="noopener" ', h)
+
 def strona(tytul, opis, tresc, g='', sciezka='', obraz='static/og.jpg', index=True, js=False):
     rob = '' if index else '<meta name="robots" content="noindex,follow">\n'
     soc = ''.join(f'<a href="{e(C[k])}">{n}</a>' for k, n in (('x', 'X'), ('facebook', 'Facebook')) if C[k])
     kon = f' Kontakt: <a href="mailto:{e(C["kontakt"])}">{e(C["kontakt"])}</a>.' if C['kontakt'] else ''
-    return f'''<!DOCTYPE html>
+    return nowe_karty(f'''<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
@@ -61,7 +67,7 @@ def strona(tytul, opis, tresc, g='', sciezka='', obraz='static/og.jpg', index=Tr
 <meta property="og:url" content="{BAZA}{sciezka}"><meta property="og:image" content="{BAZA}{obraz}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{g}static/ikona.png">
-<link rel="stylesheet" href="{g}static/styl.css">
+<link rel="stylesheet" href="{g}static/styl.css?v={wersja("styl.css")}">
 </head>
 <body>
 <header class="gora"><div class="w"><a class="logo" href="{g or './'}"><b>PB</b>{e(C['nazwa'])}</a>
@@ -69,10 +75,10 @@ def strona(tytul, opis, tresc, g='', sciezka='', obraz='static/og.jpg', index=Tr
 {tresc}
 <footer class="stopka"><div class="w"><p>Niezależny serwis kibicowski, niezwiązany z KKS Lech Poznań S.A. ani z wydawcami. Pokazujemy tytuły i linki, pełne teksty zostają u autorów. {STAT_OPIS}{kon}</p>
 <div><a href="{g}feed.xml">RSS: wszystko</a><a href="{g}feed-plotki.xml">RSS: plotki</a>{soc}</div></div></footer>
-{f'<script src="{g}static/filtry.js"></script>' if js else ''}
+{f'<script src="{g}static/filtry.js?v={wersja("filtry.js")}"></script>' if js else ''}
 {STAT}</body>
 </html>
-'''
+''')
 
 ZN = {'klub': 'Klub: zostaje', 'media': 'Piszą media', 'slaba': 'Mało pewne', 'tak': 'Sprawdziło się', 'nie': 'Nie potwierdziło się'}
 def plotka(p):
