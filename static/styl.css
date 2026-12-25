@@ -63,3 +63,4 @@ button{font:600 15px/1.2 Barlow,sans-serif;cursor:pointer}
 .mecz .godz{font-size:72px;line-height:1}
 @media(max-width:860px){.hB .w{grid-template-columns:1fr;gap:14px;padding-block:22px}.hB .temat{padding:20px}.hB .temat h1{font-size:34px}.obok{gap:14px}.mini{padding:16px 20px;gap:6px}.mini h2{font-size:23px}.belka{flex-direction:column}.belka small{margin-left:0}}
 @media(min-width:861px){.mini:only-child h2{font-size:38px}}
+.tu{border-top:1px solid var(--line);padding-top:10px;line-height:1.7}.tu a{color:var(--blue);font-weight:700}

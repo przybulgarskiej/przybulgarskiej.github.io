@@ -113,15 +113,15 @@ def pozw(r):
 def kolumna(id, n, l, f, extra='', kl=''): return f'<section class="k{kl}" id="{id}"><h2>{n} <span>{len(l)}</span></h2>{extra}<ul>{"".join(map(f, l))}</ul><button class="wiecej" hidden></button></section>'
 
 m, t = C['mecz'], C['temat']; T = PO[t['url']]; tez = [PO[u] for u in t['tez']]
-def ile_mat(l):
-    n, z = len(l), len({x['z'] for x in l})
-    return f"{n} {'materiał' if n == 1 else 'materiały' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else 'materiałów'} z {z} {'źródła' if z == 1 else 'źródeł'}"
-temat = f'''<article class="temat"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="c n">Temat dnia</span><span class="m">{ile_mat([T, *tez])}</span></div><h1><a href="{e(T['url'])}">{e(T['tytul'])}</a></h1><div class="m"><b>{e(T['z'])}</b> · {T['kiedy']}</div><p>{e(t['opis'])}</p>
+temat = f'''<article class="temat"><span class="c n">Temat dnia</span><h1><a href="{e(T['url'])}">{e(T['tytul'])}</a></h1><div class="m"><b>{e(T['z'])}</b> · {T['kiedy']}</div><p>{e(t['opis'])}</p>
 {'<div class="tez"><span class="m"><b>Piszą też</b></span>' + ''.join(f'<a href="{e(x["url"])}"><b>{e(x["z"])}</b><span>{e(x["tytul"])}</span></a>' for x in tez) + '</div>' if tez else ''}</article>'''
 # Mniejsze tematy: najwyżej dwa, nie starsze niż 3 dni.
 def mini(x):
-    P = PO[x['url']]; et = ile_mat([P, *(PO[u] for u in x['tez'])]) if x.get('tez') else x.get('etykieta', '')
-    return f'<article class="mini">{f"""<span class="m">{e(et)}</span>""" if et else ""}<h2><a href="{e(P["url"])}">{e(P["tytul"])}</a></h2><span class="m"><b>{e(P["z"])}</b> · {P["kiedy"]}</span></article>'
+    P = PO[x['url']]; inne = {}
+    for q in sorted((PO[u] for u in x.get('tez', [])), key=lambda q: q['dt'], reverse=True):  # z każdego źródła najnowszy tekst
+        if q['z'] != P['z']: inne.setdefault(q['z'], q)
+    tez_ = '<span class="m tu">Piszą też: ' + ', '.join(f'<a href="{e(q["url"])}" title="{e(q["tytul"])}">{e(z)}</a>' for z, q in inne.items()) + '</span>' if inne else ''
+    return f'<article class="mini"><h2><a href="{e(P["url"])}">{e(P["tytul"])}</a></h2><span class="m"><b>{e(P["z"])}</b> · {P["kiedy"]}</span>{tez_}</article>'
 obok = [x for x in C.get('tematy_obok', []) if x['url'] != t['url'] and (dzis - PO[x['url']]['dt'].date()).days <= 3][:2]
 nast = [x for x in C['terminarz'] if date.fromisoformat(x[0]) >= dzis]
 term = ''.join(f'<li><b>{e(k)}</b><span>{e(x)}</span></li>' for d, k, x in nast[:4])
