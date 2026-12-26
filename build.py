@@ -53,7 +53,6 @@ dzis = date.fromisoformat(os.environ['DZIS']) if os.environ.get('DZIS') else dat
 
 # Statystyki: GoatCounter, bez plików cookie. Pusty kod w config.json = brak statystyk.
 KOD = C.get('goatcounter', '')
-STAT_OPIS = 'Sami nie używamy plików cookie' + ('. Odwiedziny liczymy anonimowo w GoatCounter.' if KOD else ' ani statystyk.') + ' Filmy w „Rozmowach o Lechu” wyświetla odtwarzacz YouTube, który może zapisywać własne pliki.'
 STAT = f'''<script>document.querySelectorAll('a[href^="http"]').forEach(function(a){{if(a.host!==location.host)a.setAttribute('data-goatcounter-click','wyjscie/'+a.host.replace(/^www[.]/,''))}})</script>
 <script data-goatcounter="https://{e(KOD)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ''' if KOD else ''
@@ -92,7 +91,7 @@ def strona(tytul, opis, tresc, g='', sciezka='', obraz='static/og.jpg', index=Tr
 <header class="gora"><div class="w"><a class="logo" href="{g or './'}"><img src="{g}static/ikona.svg" width="40" height="40" alt="">{e(C['nazwa'])}</a>
 <nav><a href="{g}#media">Media</a><a href="{g}#wideo">Wideo i podcasty</a><a href="{g}#klub">Klub</a><a href="{g}plotki/">Plotki</a><a href="{g}feed.xml">RSS</a></nav></div></header>
 {tresc}
-<footer class="stopka"><div class="w"><p>Niezależny serwis kibicowski, niezwiązany z KKS Lech Poznań S.A. ani z wydawcami. Pokazujemy tytuły i linki, pełne teksty zostają u autorów. {STAT_OPIS}{kon}</p>
+<footer class="stopka"><div class="w"><p>Niezależny serwis kibicowski, niezwiązany z KKS Lech Poznań S.A. ani z wydawcami. Pokazujemy tytuły i linki, pełne teksty zostają u autorów.{kon}</p>
 <div><a href="{g}feed.xml">RSS: wszystko</a><a href="{g}feed-plotki.xml">RSS: plotki</a>{soc}</div></div></footer>
 {f'<script src="{g}static/filtry.js?v={wersja("filtry.js")}"></script>' if js else ''}
 {STAT}</body>
