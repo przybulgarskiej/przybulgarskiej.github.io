@@ -107,7 +107,7 @@ def sekcja_plotek(h):
     if rank: rk = '<div><h3 class="c" style="font-size:26px">Kto miał rację</h3><p>' + ' · '.join(f'<b>{e(a)}</b> {x} z {y}' for a, (x, y) in sorted(rank.items(), key=lambda i: -i[1][0])) + '</p></div>'
     return f'<section class="plotki" id="plotki"><div class="w"><div class="gl"><{h}>Plotki transferowe</{h}></div>{fl}{grupy()}{rk}</div></section>'
 
-def poz(r): return f'<li data-t="{r["t"]}"><a href="{e(r["url"])}"><b>{e(r["tytul"])}</b><span class="m">{e(r["z"])} · {r["kiedy"]}</span></a></li>'
+def poz(r): return f'<li data-t="{r["t"]}"{" data-kks" if r["zrodlo"] == "kks" else ""}><a href="{e(r["url"])}"><b>{e(r["tytul"])}</b><span class="m">{e(r["z"])} · {r["kiedy"]}</span></a></li>'
 GRA = '<svg width="22" height="22" viewBox="0 0 24 24" role="img" aria-label="Wideo"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg>'
 MIK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b1630" stroke-width="2" role="img" aria-label="Podcast"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>'
 def pozw(r):
