@@ -32,6 +32,22 @@ for n, r in enumerate(D, 2):
     r['t'] = ' '.join(k for k, _, w in C['tematy'] if re.search(w, r['tytul'], re.I))
 D.sort(key=lambda r: r['dt'], reverse=True)  # sortowanie stabilne: przy tej samej dacie kolejność z pliku
 PO = {r['url']: r for r in D}
+# Ten sam news w kilku redakcjach: jedna pozycja na liście i „Piszą też” (grupy.json). V = pozycje widoczne na listach.
+schowane = set()
+for g in json.loads((R/'grupy.json').read_text(encoding='utf-8')):
+    for u in [g['glowny'], *g['tez']]:
+        if u not in PO: sys.exit(f'grupy.json: adresu nie ma w dane.tsv: {u}')
+        if u in schowane or PO[u].get('tez'): sys.exit(f'grupy.json: adres w dwóch grupach: {u}')
+        if (PO[u]['typ'] == 'artykul') != (PO[g['glowny']]['typ'] == 'artykul'): sys.exit(f'grupy.json: różne kolumny: {u}')
+    G = PO[g['glowny']]; G['tez'] = sorted((PO[u] for u in g['tez']), key=lambda q: q['dt'], reverse=True); schowane |= set(g['tez'])
+    G['t'] = ' '.join(dict.fromkeys(' '.join([G['t'], *(q['t'] for q in G['tez'])]).split()))
+V = [r for r in D if r['url'] not in schowane]
+def pisza_tez(r):
+    ile = {r['z']: 1}; l = []
+    for q in r.get('tez', []):
+        ile[q['z']] = n = ile.get(q['z'], 0) + 1
+        l.append(f'<a href="{e(q["url"])}" title="{e(q["tytul"])}">{e(q["z"])}{f" ({n})" if n > 1 else ""}</a>')
+    return f'<span class="m pt">Piszą też: {", ".join(l)}</span>' if l else ''
 akt = datetime.strptime(C['aktualizacja'], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
 dzis = date.fromisoformat(os.environ['DZIS']) if os.environ.get('DZIS') else datetime.now(TZ).date()  # DZIS=RRRR-MM-DD: podgląd innego dnia
 
@@ -107,12 +123,12 @@ def sekcja_plotek(h):
     if rank: rk = '<div><h3 class="c" style="font-size:26px">Kto miał rację</h3><p>' + ' · '.join(f'<b>{e(a)}</b> {x} z {y}' for a, (x, y) in sorted(rank.items(), key=lambda i: -i[1][0])) + '</p></div>'
     return f'<section class="plotki" id="plotki"><div class="w"><div class="gl"><{h}>Plotki transferowe</{h}></div>{fl}{grupy()}{rk}</div></section>'
 
-def poz(r): return f'<li data-t="{r["t"]}"{" data-kks" if r["zrodlo"] == "kks" else ""}><a href="{e(r["url"])}"><b>{e(r["tytul"])}</b><span class="m">{e(r["z"])} · {r["kiedy"]}</span></a></li>'
+def poz(r): return f'<li data-t="{r["t"]}"{" data-kks" if r["zrodlo"] == "kks" else ""}><a href="{e(r["url"])}"><b>{e(r["tytul"])}</b><span class="m">{e(r["z"])} · {r["kiedy"]}</span></a>{pisza_tez(r)}</li>'
 GRA = '<svg width="22" height="22" viewBox="0 0 24 24" role="img" aria-label="Wideo"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg>'
 MIK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b1630" stroke-width="2" role="img" aria-label="Podcast"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>'
 def pozw(r):
     p = r['typ'] == 'podcast'
-    return f'<li data-t="{r["t"]}"><a href="{e(r["url"])}"><span class="ik{" p" if p else ""}">{MIK if p else GRA}</span><span><b>{e(r["tytul"])}</b><span class="m">{e(r["z"])} · {r["kiedy"]}</span></span></a></li>'
+    return f'<li data-t="{r["t"]}"><a href="{e(r["url"])}"><span class="ik{" p" if p else ""}">{MIK if p else GRA}</span><span><b>{e(r["tytul"])}</b><span class="m">{e(r["z"])} · {r["kiedy"]}</span></span></a>{pisza_tez(r)}</li>'
 def kolumna(id, n, l, f, extra='', kl=''): return f'<section class="k{kl}" id="{id}"><h2>{n} <span>{len(l)}</span></h2>{extra}<ul>{"".join(map(f, l))}</ul><button class="wiecej" hidden></button></section>'
 
 m, t = C['mecz'], C['temat']; T = PO[t['url']]; tez = [PO[u] for u in t['tez']]
@@ -144,8 +160,8 @@ else:
     hero = f'''<section class="hero hB"><div class="w{'' if obok else ' sam'}">{temat}{'<div class="obok">' + ''.join(map(mini, obok)) + '</div>' if obok else ''}
 <div class="belka">{belka}<small>Ostatnio: {e(m['gosp'])} {m['g1']}:{m['g2']} {e(m['gosc'])}, {e(m['opis'].split(' · ')[-1])}</small></div></div></section>'''
 print('Góra strony:', widok, '| mniejsze tematy:', len(obok))
-filt = '<div class="w" style="padding-top:28px"><div class="f" hidden><button data-f="all" aria-pressed="true">Wszystko · %d</button>%s</div></div>' % (len(D), ''.join(f'<button data-f="{k}" aria-pressed="false">{e(n)} · {sum(k in r["t"].split() for r in D)}</button>' for k, n, _ in C['tematy']))
-kol = '<main class="w kol">' + kolumna('media', 'W mediach', [r for r in D if r['typ'] == 'artykul'], poz) + kolumna('wideo', 'Wideo i podcasty', [r for r in D if r['typ'] in ('wideo', 'podcast')], pozw, '<img src="static/stadion.jpg" alt="" width="960" height="540">', ' d') + kolumna('klub', 'Z klubu', [r for r in D if r['typ'] == 'klub'], poz) + '</main>'
+filt = '<div class="w" style="padding-top:28px"><div class="f" hidden><button data-f="all" aria-pressed="true">Wszystko · %d</button>%s</div></div>' % (len(V), ''.join(f'<button data-f="{k}" aria-pressed="false">{e(n)} · {sum(k in r["t"].split() for r in V)}</button>' for k, n, _ in C['tematy']))
+kol = '<main class="w kol">' + kolumna('media', 'W mediach', [r for r in V if r['typ'] == 'artykul'], poz) + kolumna('wideo', 'Wideo i podcasty', [r for r in V if r['typ'] in ('wideo', 'podcast')], pozw, '<img src="static/stadion.jpg" alt="" width="960" height="540">', ' d') + kolumna('klub', 'Z klubu', [r for r in V if r['typ'] == 'klub'], poz) + '</main>'
 def skrot(k, n):
     l = sorted((p for p in PL['plotki'] if p['grupa'] == k and not p['wynik']), key=lambda p: p['data'], reverse=True)[:3]
     return f'<div><h3>{n}</h3><ul>' + ''.join(f'<li><a href="{e(p["url"])}"><b>{e(p["kto"])}</b><span class="m">{e(p["skad"])}</span></a><span class="znak {p["moc"]}">{ZN[p["moc"]]}</span></li>' for p in l) + '</ul></div>'
@@ -195,11 +211,11 @@ W = lambda p, s: ((OUT/p).parent.mkdir(parents=True, exist_ok=True), (OUT/p).wri
 W('index.html', strona(f'{C["nazwa"]}: wszystko o Lechu Poznań', C['opis'], hero + filt + kol + pasek + rozmowy, js=True))
 W('plotki/index.html', strona(f'Plotki transferowe Lecha Poznań, {PL["okno"]}', 'Kto może przyjść do Lecha, kto odejść i kto o tym pisze.', sekcja_plotek('h1'), '../', 'plotki/', 'static/og-plotki.jpg', js=True))
 for r in D:
-    inne = ''.join(poz(x) for x in [x for x in D if x is not r][:6])
+    inne = ''.join(poz(x) for x in [x for x in V if x is not r][:6])
     czas = 'Obejrzyj' if r['typ'] == 'wideo' else 'Posłuchaj' if r['typ'] == 'podcast' else 'Czytaj'
     W(f'm/{r["pid"]}/index.html', strona(r['tytul'], f'{r["z"]}, {r["kiedy"]}. Więcej o Lechu na {C["nazwa"]}.', f'<section class="jeden"><div class="w"><div class="m">{e(r["z"])} · {TYPY[r["typ"]]} · {r["kiedy"]}</div><h1>{e(r["tytul"])}</h1><a class="btn" href="{e(r["url"])}">{czas} u źródła: {e(r["z"])}</a></div></section><div class="w dalej"><h2>Najnowsze o Lechu</h2><div class="k"><ul>{inne}</ul></div><a href="../../" style="font-weight:700;color:var(--blue)">Zobacz wszystko</a></div>', '../../', f'm/{r["pid"]}/', f'm/{r["pid"]}/og.jpg', index=False))
 W('404.html', strona('Nie ma takiej strony', 'Wróć na stronę główną.', f'<section class="jeden"><div class="w"><h1>Nie ma takiej strony</h1><a class="btn" href="{BAZA}">Strona główna</a></div></section>', BAZA, '404.html', index=False))
-W('feed.xml', rss(C['nazwa'], C['opis'], 'feed.xml', [(r['tytul'], f'{BAZA}m/{r["pid"]}/', r['pid'], r['dt'], f'{r["z"]} · {TYPY[r["typ"]]}') for r in D[:60]]))
+W('feed.xml', rss(C['nazwa'], C['opis'], 'feed.xml', [(r['tytul'], f'{BAZA}m/{r["pid"]}/', r['pid'], r['dt'], f'{r["z"]} · {TYPY[r["typ"]]}' + (f'. Piszą też: {", ".join(dict.fromkeys(q["z"] for q in r["tez"]))}' if r.get('tez') else '')) for r in V[:60]]))
 W('feed-plotki.xml', rss(C['nazwa'] + ': plotki transferowe', 'Plotki o Lechu z oceną źródła.', 'feed-plotki.xml', [(f'{p["kto"]}: {ZN[p["wynik"] or p["moc"]].lower()}', BAZA + 'plotki/', pid(p['url'] + p['wynik']), datetime.fromisoformat(p['rozliczono'] or p['data']).replace(tzinfo=TZ), f'{p["opis"]} Źródło: {p["zrodla"]}') for p in sorted(PL['plotki'], key=lambda p: p['rozliczono'] or p['data'], reverse=True)]))
 W('dane.json', json.dumps([{k: r[k] for k in ('pid', 'data', 'godzina', 'z', 'typ', 'tytul', 'url')} for r in D], ensure_ascii=False))
 W('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {BAZA}sitemap.xml\n')
