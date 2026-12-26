@@ -60,6 +60,8 @@ def rssl(u, z):
     if not n: raise ValueError('pusty kanał RSS')
 def ps():
     for k in ('pilka-nozna/ekstraklasa.feed', 'pilka-nozna.feed'): yield from rssl('https://przegladsportowy.onet.pl/' + k, 'ps')
+def rg():
+    for k in ('tag/lech-poznan/feed/', 'feed/'): yield from rssl('https://radiogol.pl/' + k, 'rg')
 def tvp():
     for t, a, d in re.findall(r'"type": "(?:news|video)",\s*"title" : "((?:[^"\\]|\\.)*)",\s*"url" : "([^"]*)".*?"release_date_tz"\s*:\s*"([^"]+)"', pobierz('https://sport.tvp.pl/tag?tag=lech%20poznan'), re.S):
         d = datetime.fromisoformat(d).astimezone(TZ); t = czysc(json.loads(f'"{t}"')); w = bool(re.search(r'\[?\(?wideo\)?\]?$', t, re.I))
@@ -83,7 +85,7 @@ ZR = {'lechpoznan.pl': lambda: klub('https://www.lechpoznan.pl/aktualnosci,2.htm
       'Lech TV': lambda: yt('UCEkMD0JOR9mFWp3n_H6olAQ', 'lechtv', 'wideo'), 'SportoweFakty': sf, 'Meczyki': mz, 'Weszło': lambda: rss('https://weszlo.com/tag/lech-poznan/feed/', 'wsz', 'artykul'),
       'KKSLECH.com': kks, 'Poznański Express': lambda: rss('https://anchor.fm/s/db24df0c/podcast/rss', 'pe', 'podcast'), 'ePoznań': epo,
       'Przegląd Sportowy': ps, 'TVP Sport': tvp, 'Głos Wielkopolski': lambda: rssl('https://gloswielkopolski.pl/rss/gloswielkopolski_sport.xml', 'gw'), 'Kibic Poznański': lambda: rssl('https://kibicpoznanski.pl/feed/', 'kp'),
-      'Sportowe Pyry': lambda: yt('UCyDMUJ-PDI9nJtV4HD37f6w', 'pyry', 'podcast', '^sportowe pyry')}
+      'RadioGOL': rg, 'Sportowe Pyry': lambda: yt('UCyDMUJ-PDI9nJtV4HD37f6w', 'pyry', 'podcast', '^sportowe pyry')}
 nowe = []; stan = {}
 for n, f in ZR.items():
     try: l = list(f())

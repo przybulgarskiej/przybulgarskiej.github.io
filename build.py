@@ -92,7 +92,7 @@ def strona(tytul, opis, tresc, g='', sciezka='', obraz='static/og.jpg', index=Tr
 <nav><a href="{g}#media">Media</a><a href="{g}#wideo">Wideo i podcasty</a><a href="{g}#klub">Klub</a><a href="{g}plotki/">Plotki</a><a href="{g}feed.xml">RSS</a></nav></div></header>
 {tresc}
 <footer class="stopka"><div class="w"><p>Niezależny serwis kibicowski, niezwiązany z KKS Lech Poznań S.A. ani z wydawcami. Pokazujemy tytuły i linki, pełne teksty zostają u autorów.{kon}</p>
-<div><a href="{g}feed.xml">RSS: wszystko</a><a href="{g}feed-plotki.xml">RSS: plotki</a>{soc}</div></div></footer>
+<div><a href="{g}feed.xml">RSS: wszystko</a><a href="{g}feed-plotki.xml">RSS: plotki</a><a href="{g}prywatnosc/">Prywatność</a>{soc}</div></div></footer>
 {f'<script src="{g}static/filtry.js?v={wersja("filtry.js")}"></script>' if js else ''}
 {STAT}</body>
 </html>
@@ -213,6 +213,12 @@ for r in D:
     inne = ''.join(poz(x) for x in [x for x in V if x is not r][:6])
     czas = 'Obejrzyj' if r['typ'] == 'wideo' else 'Posłuchaj' if r['typ'] == 'podcast' else 'Czytaj'
     W(f'm/{r["pid"]}/index.html', strona(r['tytul'], f'{r["z"]}, {r["kiedy"]}. Więcej o Lechu na {C["nazwa"]}.', f'<section class="jeden"><div class="w"><div class="m">{e(r["z"])} · {TYPY[r["typ"]]} · {r["kiedy"]}</div><h1>{e(r["tytul"])}</h1><a class="btn" href="{e(r["url"])}">{czas} u źródła: {e(r["z"])}</a></div></section><div class="w dalej"><h2>Najnowsze o Lechu</h2><div class="k"><ul>{inne}</ul></div><a href="../../" style="font-weight:700;color:var(--blue)">Zobacz wszystko</a></div>', '../../', f'm/{r["pid"]}/', f'm/{r["pid"]}/og.jpg', index=False))
+W('prywatnosc/index.html', strona('Prywatność', 'Co się dzieje z danymi osób, które odwiedzają stronę.', '''<section class="jeden"><div class="w"><h1>Prywatność</h1><div class="pryw">
+<p><b>Sami nie zapisujemy na Twoim urządzeniu plików cookie i nie prosimy o żadne dane.</b> Nie ma tu kont, formularzy ani reklam.</p>
+<p><b>Statystyki.</b> Odwiedziny liczy GoatCounter, bez plików cookie. Widzimy, które strony są otwierane, skąd przychodzą czytelnicy, z jakiego kraju, przeglądarki i rodzaju urządzenia korzystają oraz w które źródła klikają. Nie wiemy, kim jesteś.</p>
+<p><b>Filmy.</b> Rozmowy na stronie głównej wyświetla odtwarzacz YouTube (Google). Gdy się wczytuje, Twoja przeglądarka łączy się z YouTube, a po włączeniu filmu YouTube może zapisać na urządzeniu własne pliki.</p>
+<p><b>Serwer.</b> Strona działa na GitHub Pages. GitHub może ze względów bezpieczeństwa zapisywać adresy IP odwiedzających.</p>
+<p><b>Linki.</b> Po przejściu do źródła obowiązują zasady tamtej strony.</p></div></div></section>''', '../', 'prywatnosc/', index=False))
 W('404.html', strona('Nie ma takiej strony', 'Wróć na stronę główną.', f'<section class="jeden"><div class="w"><h1>Nie ma takiej strony</h1><a class="btn" href="{BAZA}">Strona główna</a></div></section>', BAZA, '404.html', index=False))
 W('feed.xml', rss(C['nazwa'], C['opis'], 'feed.xml', [(r['tytul'], f'{BAZA}m/{r["pid"]}/', r['pid'], r['dt'], f'{r["z"]} · {TYPY[r["typ"]]}' + (f'. Piszą też: {", ".join(dict.fromkeys(q["z"] for q in r["tez"]))}' if r.get('tez') else '')) for r in V[:60]]))
 W('feed-plotki.xml', rss(C['nazwa'] + ': plotki transferowe', 'Plotki o Lechu z oceną źródła.', 'feed-plotki.xml', [(f'{p["kto"]}: {ZN[p["wynik"] or p["moc"]].lower()}', BAZA + 'plotki/', pid(p['url'] + p['wynik']), datetime.fromisoformat(p['rozliczono'] or p['data']).replace(tzinfo=TZ), f'{p["opis"]} Źródło: {p["zrodla"]}') for p in sorted(PL['plotki'], key=lambda p: p['rozliczono'] or p['data'], reverse=True)]))
