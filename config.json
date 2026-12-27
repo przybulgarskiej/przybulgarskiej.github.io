@@ -5,7 +5,7 @@
  "x": "",
  "facebook": "",
  "kontakt": "",
- "aktualizacja": "2026-12-27 19:33",
+ "aktualizacja": "2026-12-27 19:38",
  "zrodla": {
   "lech": "lechpoznan.pl",
   "lechtv": "Lech TV",
@@ -54,13 +54,10 @@
   ]
  ],
  "temat": {
-  "url": "https://www.meczyki.pl/newsy/pilka-nozna/polacy-sprawdza-lecha-mistrz-polski-oglosil-plan-sparingow/321403",
-  "opis": "Lech wraca do treningów 3 stycznia, a dwa dni później leci do Belek. W Turcji zagra z Başakşehirem (9 stycznia) i Salzburgiem (14 stycznia).",
+  "url": "https://www.youtube.com/watch?v=-YHr4ywG27E",
+  "opis": "W rocznicę wybuchu Powstania Wielkopolskiego gościem klubowego podcastu jest dr Piotr Grzelczak z Muzeum Poznania. Kibice Lecha co roku kwestują na odnowę mogił powstańczych.",
   "tez": [
-   "https://weszlo.com/2026/12/26/lech-poznan-odslonil-karty-mistrz-polski-poznal-komplet-przeciwnikow-w-turcji",
-   "https://www.lechpoznan.pl/aktualnosci,2,plan-zimowych-sparingow,48720.html",
-   "https://sport.tvp.pl/97241892/znamy-rywali-lecha-poznan-sprawdza-kolejorza-przed-decydujacymi-meczami-w-europie",
-   "https://kibicpoznanski.pl/krotki-wypoczynek-przed-dlugimi-zmaganiami/"
+   "https://www.lechpoznan.pl/aktualnosci,2,108-rocznica-wybuchu-powstania-wielkopolskiego,48723.html"
   ]
  },
  "tematy": [
@@ -88,8 +85,13 @@
  "goatcounter": "przybulgarskiej",
  "tematy_obok": [
   {
-   "url": "https://www.meczyki.pl/newsy/pilka-nozna/rokuszewski-wrozy-im-duza-kariere-beda-grac-w-klubach-z-lig-top-5/321448",
-   "tez": []
+   "url": "https://www.meczyki.pl/newsy/pilka-nozna/polacy-sprawdza-lecha-mistrz-polski-oglosil-plan-sparingow/321403",
+   "tez": [
+    "https://weszlo.com/2026/12/26/lech-poznan-odslonil-karty-mistrz-polski-poznal-komplet-przeciwnikow-w-turcji",
+    "https://www.lechpoznan.pl/aktualnosci,2,plan-zimowych-sparingow,48720.html",
+    "https://sport.tvp.pl/97241892/znamy-rywali-lecha-poznan-sprawdza-kolejorza-przed-decydujacymi-meczami-w-europie",
+    "https://kibicpoznanski.pl/krotki-wypoczynek-przed-dlugimi-zmaganiami/"
+   ]
   },
   {
    "url": "https://weszlo.com/mlody-obronca-laczony-z-lechem-byl-na-testach-w-slasku-ale-kontraktu-nie-dostal",
