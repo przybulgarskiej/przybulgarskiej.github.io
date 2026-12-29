@@ -5,7 +5,7 @@
  "x": "",
  "facebook": "",
  "kontakt": "",
- "aktualizacja": "2026-12-29 07:48",
+ "aktualizacja": "2026-12-29 19:33",
  "zrodla": {
   "lech": "lechpoznan.pl",
   "lechtv": "Lech TV",
@@ -55,12 +55,11 @@
   ]
  ],
  "temat": {
-  "url": "https://www.meczyki.pl/newsy/pilka-nozna/polski-talent-z-ekstraklasy-zachwyca-skautow-pod-tym-wzgledem-zjada-reszte/321488",
-  "opis": "Wojciech Mońka wygrał ranking obserwatorium CIES: jest pierwszy wśród dobrze rozgrywających piłkę stoperów do lat 20 spoza pięciu czołowych lig. Obrońca Lecha leczy zerwane więzadło w kolanie i w tym sezonie już nie zagra.",
+  "url": "https://www.lechpoznan.pl/aktualnosci,2,prawie-800-tysiecy-kibicow-na-trybunach,48724.html",
+  "opis": "W 2026 roku na 27 meczów przy Bułgarskiej przyszło 787 214 osób, a średnia ligowa, ponad 30 tysięcy, jest według klubu najwyższa w tym stuleciu, licząc lata kalendarzowe. Jesienią lepszą średnią w lidze miała jednak Wisła Kraków.",
   "tez": [
-   "https://sportowefakty.wp.pl/pilka-nozna/1291167/polak-na-czele-rankingu-nie-mial-sobie-rownych",
-   "https://weszlo.com/cies-opublikowalo-nowy-ranking-polskie-talenty-w-scislej-czolowce/",
-   "https://sport.tvp.pl/97225786/wojciech-monka-zwyciezca-w-rankingu-talentow-cies-czterech-polakow-na-liscie"
+   "https://kkslech.com/2026/12/24/lechowe-frekwencje-w-rundzie-jesiennej/",
+   "https://weszlo.com/trybuny-niemal-pelne-na-kazdym-meczu-ekstraklasa-ma-nowy-rekord-frekwencji/"
   ]
  },
  "tematy": [
@@ -88,6 +87,14 @@
  "goatcounter": "przybulgarskiej",
  "tematy_obok": [
   {
+   "url": "https://www.meczyki.pl/newsy/pilka-nozna/polski-talent-z-ekstraklasy-zachwyca-skautow-pod-tym-wzgledem-zjada-reszte/321488",
+   "tez": [
+    "https://sportowefakty.wp.pl/pilka-nozna/1291167/polak-na-czele-rankingu-nie-mial-sobie-rownych",
+    "https://weszlo.com/cies-opublikowalo-nowy-ranking-polskie-talenty-w-scislej-czolowce/",
+    "https://sport.tvp.pl/97225786/wojciech-monka-zwyciezca-w-rankingu-talentow-cies-czterech-polakow-na-liscie"
+   ]
+  },
+  {
    "url": "https://www.meczyki.pl/newsy/pilka-nozna/polacy-sprawdza-lecha-mistrz-polski-oglosil-plan-sparingow/321403",
    "tez": [
     "https://weszlo.com/2026/12/26/lech-poznan-odslonil-karty-mistrz-polski-poznal-komplet-przeciwnikow-w-turcji",
@@ -95,12 +102,6 @@
     "https://sportowefakty.wp.pl/pilka-nozna/1291159/ciekawi-rywale-lecha-poznan-w-okresie-przygotowawczym",
     "https://sport.tvp.pl/97241892/znamy-rywali-lecha-poznan-sprawdza-kolejorza-przed-decydujacymi-meczami-w-europie",
     "https://kibicpoznanski.pl/krotki-wypoczynek-przed-dlugimi-zmaganiami/"
-   ]
-  },
-  {
-   "url": "https://weszlo.com/mlody-obronca-laczony-z-lechem-byl-na-testach-w-slasku-ale-kontraktu-nie-dostal",
-   "tez": [
-    "https://sportowefakty.wp.pl/pilka-nozna/1291071/mistrz-polski-szuka-wzmocnien-sa-nazwiska"
    ]
   }
  ]
