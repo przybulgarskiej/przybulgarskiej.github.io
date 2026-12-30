@@ -5,7 +5,7 @@
  "x": "",
  "facebook": "",
  "kontakt": "",
- "aktualizacja": "2026-12-30 07:46",
+ "aktualizacja": "2026-12-30 19:33",
  "zrodla": {
   "lech": "lechpoznan.pl",
   "lechtv": "Lech TV",
@@ -55,11 +55,11 @@
   ]
  ],
  "temat": {
-  "url": "https://www.lechpoznan.pl/aktualnosci,2,prawie-800-tysiecy-kibicow-na-trybunach,48724.html",
-  "opis": "W 2026 roku na 27 meczów przy Bułgarskiej przyszło 787 214 osób, a średnia ligowa, ponad 30 tysięcy, jest według klubu najwyższa w tym stuleciu, licząc lata kalendarzowe. Jesienią lepszą średnią w lidze miała jednak Wisła Kraków.",
+  "url": "https://www.lechpoznan.pl/aktualnosci,2,dziennikarskie-podsumowanie-2026-roku,48733.html",
+  "opis": "Dziennikarze Meczyków, Przeglądu Sportowego i Weszło chwalą rok z obronionym tytułem i pozycją lidera na koniec jesieni. Wytykają też odpadnięcie z eliminacji Ligi Mistrzów i wpadkę w Pucharze Polski.",
   "tez": [
-   "https://kkslech.com/2026/12/24/lechowe-frekwencje-w-rundzie-jesiennej/",
-   "https://weszlo.com/trybuny-niemal-pelne-na-kazdym-meczu-ekstraklasa-ma-nowy-rekord-frekwencji/"
+   "https://kkslech.com/2026/12/30/pamietne-chwile-w-mistrzowskim-roku/",
+   "https://kkslech.com/2026/12/30/lechowy-alfabet-2026/"
   ]
  },
  "tematy": [
@@ -87,16 +87,17 @@
  "goatcounter": "przybulgarskiej",
  "tematy_obok": [
   {
-   "url": "https://www.meczyki.pl/newsy/pilka-nozna/polski-talent-z-ekstraklasy-zachwyca-skautow-pod-tym-wzgledem-zjada-reszte/321488",
+   "url": "https://www.meczyki.pl/newsy/pilka-nozna/lis-wprost-o-powrocie-do-lecha-dlatego-nie-mogl-odmowic/321686",
    "tez": [
-    "https://sportowefakty.wp.pl/pilka-nozna/1291167/polak-na-czele-rankingu-nie-mial-sobie-rownych",
-    "https://weszlo.com/cies-opublikowalo-nowy-ranking-polskie-talenty-w-scislej-czolowce/",
-    "https://sport.tvp.pl/97225786/wojciech-monka-zwyciezca-w-rankingu-talentow-cies-czterech-polakow-na-liscie"
+    "https://www.youtube.com/watch?v=i1BwoJ8lj3U"
    ]
   },
   {
-   "url": "https://kkslech.com/2026/12/30/lechowy-alfabet-2026/",
-   "tez": []
+   "url": "https://www.lechpoznan.pl/aktualnosci,2,prawie-800-tysiecy-kibicow-na-trybunach,48724.html",
+   "tez": [
+    "https://kkslech.com/2026/12/24/lechowe-frekwencje-w-rundzie-jesiennej/",
+    "https://weszlo.com/trybuny-niemal-pelne-na-kazdym-meczu-ekstraklasa-ma-nowy-rekord-frekwencji/"
+   ]
   }
  ]
 }
