@@ -5,7 +5,7 @@
  "x": "",
  "facebook": "",
  "kontakt": "",
- "aktualizacja": "2026-12-31 07:51",
+ "aktualizacja": "2026-12-31 19:33",
  "zrodla": {
   "lech": "lechpoznan.pl",
   "lechtv": "Lech TV",
@@ -55,11 +55,11 @@
   ]
  ],
  "temat": {
-  "url": "https://www.lechpoznan.pl/aktualnosci,2,dziennikarskie-podsumowanie-2026-roku,48733.html",
-  "opis": "Dziennikarze Meczyków, Przeglądu Sportowego i Weszło chwalą rok z obronionym tytułem i pozycją lidera na koniec jesieni. Wytykają też odpadnięcie z eliminacji Ligi Mistrzów i wpadkę w Pucharze Polski.",
+  "url": "https://www.meczyki.pl/newsy/pilka-nozna/alez-to-bylby-pokaz-mocy-lecha-poznan-historyczny-sukces-frederiksena-tego-nikt-jeszcze-nie-dokonal/321751",
+  "opis": "Dawid Dobrasz podsumowuje rok: dziesiąte mistrzostwo, rekordowe wydatki na transfery i pozycja lidera po jesieni. Po stronie strat zapisuje eliminacje Ligi Mistrzów i Puchar Polski.",
   "tez": [
-   "https://kkslech.com/2026/12/30/pamietne-chwile-w-mistrzowskim-roku/",
-   "https://kkslech.com/2026/12/30/lechowy-alfabet-2026/"
+   "https://kkslech.com/2026/12/31/na-chlodno-utonac-w-blasku-chwaly/",
+   "https://www.lechpoznan.pl/aktualnosci,2,dziennikarskie-podsumowanie-2026-roku,48733.html"
   ]
  },
  "tematy": [
@@ -87,16 +87,17 @@
  "goatcounter": "przybulgarskiej",
  "tematy_obok": [
   {
-   "url": "https://www.meczyki.pl/newsy/pilka-nozna/lis-wprost-o-powrocie-do-lecha-dlatego-nie-mogl-odmowic/321686",
+   "url": "https://weszlo.com/lech-poznan-ma-skuteczny-pomysl-na-siebie-inni-moga-tylko-zazdroscic",
    "tez": [
-    "https://www.youtube.com/watch?v=i1BwoJ8lj3U"
+    "https://gloswielkopolski.pl/zbigniew-zakrzewski-o-pracy-w-akademii-lecha-poznan-nigdy-nie-bedziemy-sciagac-zawodnikow-spoza-polski/ar/c1p2-29594385",
+    "https://przegladsportowy.onet.pl/pilka-nozna/ekstraklasa/tego-lechowi-poznan-zazdrosci-cala-pilkarska-polska-dyrektor-zdradza-zasady/jqrc18p"
    ]
   },
   {
-   "url": "https://www.lechpoznan.pl/aktualnosci,2,prawie-800-tysiecy-kibicow-na-trybunach,48724.html",
+   "url": "https://kibicpoznanski.pl/ryzyko-sie-oplacilo-lech-na-fali-wznoszacej/",
    "tez": [
-    "https://kkslech.com/2026/12/24/lechowe-frekwencje-w-rundzie-jesiennej/",
-    "https://weszlo.com/trybuny-niemal-pelne-na-kazdym-meczu-ekstraklasa-ma-nowy-rekord-frekwencji/"
+    "https://www.lechpoznan.pl/aktualnosci,2,prawie-800-tysiecy-kibicow-na-trybunach,48724.html",
+    "https://kkslech.com/2026/12/21/rekordowy-rok-lecha-przy-bulgarskiej/"
    ]
   }
  ]
