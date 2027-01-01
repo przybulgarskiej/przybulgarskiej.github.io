@@ -142,7 +142,10 @@ def mini(x):
     return f'<article class="mini"><h2><a href="{e(P["url"])}">{e(P["tytul"])}</a></h2><span class="m"><b>{e(P["z"])}</b> · {P["kiedy"]}</span>{tez_}</article>'
 obok = [x for x in C.get('tematy_obok', []) if x['url'] != t['url'] and (dzis - PO[x['url']]['dt'].date()).days <= 3][:2]
 nast = [x for x in C['terminarz'] if date.fromisoformat(x[0]) >= dzis]
-term = ''.join(f'<li><b>{e(k)}</b><span>{e(x)}</span></li>' for d, k, x in nast[:4])
+# „Kup bilet” przy najbliższym meczu u siebie: adres meczu z config.json (bilety: {data: url}), a bez niego strona biletowa klubu.
+dom = next((x[0] for x in nast if x[2].endswith('u siebie')), '')
+def bilet(d): return f' <a class="bilet" href="{e(C.get("bilety", {}).get(d, "https://bilety.lechpoznan.pl/"))}">Kup bilet</a>' if d == dom else ''
+term = ''.join(f'<li><b>{e(k)}</b><span>{e(x)}{bilet(d)}</span></li>' for d, k, x in nast[:4])
 po_meczu = (dzis - date.fromisoformat(m['data'])).days
 # Co prowadzi na górze: wynik (do 2 dni po meczu), mecz (w dniu meczu) albo tematy z mediów (wszystkie inne dni).
 widok = 'wynik' if po_meczu == 0 else 'mecz' if nast and nast[0][0] == dzis.isoformat() else 'wynik' if 0 < po_meczu <= 2 else 'tematy'
@@ -151,11 +154,11 @@ if widok == 'wynik':
 {temat}</div></section>'''
 elif widok == 'mecz':
     ryw, gdzie = nast[0][2].rsplit(', ', 1); L = '<div class="c"><span>Lech Poznań</span></div>'; X = f'<div class="c r"><span>{e(ryw)}</span></div>'
-    hero = f'''<section class="hero"><div class="w"><div class="mecz"><small>Dziś mecz, {e(gdzie)}</small><div>{L + X if gdzie == 'u siebie' else X + L}</div><div class="c godz"><span>{e(nast[0][1].split(', ')[1])}</span></div><ul><li><small>Kolejne mecze:</small></li>{''.join(f'<li><b>{e(k)}</b><span>{e(x)}</span></li>' for d, k, x in nast[1:4])}</ul></div>
+    hero = f'''<section class="hero"><div class="w"><div class="mecz"><small>Dziś mecz, {e(gdzie)}{bilet(nast[0][0])}</small><div>{L + X if gdzie == 'u siebie' else X + L}</div><div class="c godz"><span>{e(nast[0][1].split(', ')[1])}</span></div><ul><li><small>Kolejne mecze:</small></li>{''.join(f'<li><b>{e(k)}</b><span>{e(x)}</span></li>' for d, k, x in nast[1:4])}</ul></div>
 {temat}</div></section>'''
 else:
     ile = (date.fromisoformat(nast[0][0]) - dzis).days if nast else 0
-    belka = (f'<b class="c">{"Jutro mecz" if ile == 1 else f"{ile} dni do meczu"}</b>' + ''.join(f'<span><b>{e(k)}</b> {e(x)}</span>' for d, k, x in nast[:2])) if nast else ''
+    belka = (f'<b class="c">{"Jutro mecz" if ile == 1 else f"{ile} dni do meczu"}</b>' + ''.join(f'<span><b>{e(k)}</b> {e(x)}{bilet(d)}</span>' for d, k, x in nast[:2])) if nast else ''
     hero = f'''<section class="hero hB"><div class="w{'' if obok else ' sam'}">{temat}{'<div class="obok">' + ''.join(map(mini, obok)) + '</div>' if obok else ''}
 <div class="belka">{belka}<small>Ostatnio: {e(m['gosp'])} {m['g1']}:{m['g2']} {e(m['gosc'])}, {e(m['opis'].split(' · ')[-1])}</small></div></div></section>'''
 print('Góra strony:', widok, '| mniejsze tematy:', len(obok))

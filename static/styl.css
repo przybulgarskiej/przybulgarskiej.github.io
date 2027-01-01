@@ -73,3 +73,5 @@ button{font:600 15px/1.2 Barlow,sans-serif;cursor:pointer}
 .ekran .gr{flex:none}@media(min-width:760px) and (max-width:1050px){.ekran{gap:6px;padding:10px}.ekran .kto{font-size:30px}.ekran .gr{width:44px;height:44px}.ekran .gr svg{width:22px;height:22px}.gdzie{font-size:14px}}
 .pt{display:block;margin:-8px 0 14px;line-height:1.6}.pt a{display:inline!important;padding:0!important;color:var(--blue);font-weight:600}.d .pt{margin-left:60px}.d .pt a{color:#9fc4ff}
 .pryw{max-width:680px;display:grid;gap:16px;font-size:18px;line-height:1.55}.pryw p{margin:0}
+.bilet{display:inline-block;margin-left:8px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--blue);font-weight:700;font-size:15px;line-height:1.3;white-space:nowrap}.bilet:hover{text-decoration:none;background:#dfe9fb}
+@media(max-width:860px){.belka .bilet{display:table;margin:7px 0 5px}}
