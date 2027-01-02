@@ -5,7 +5,7 @@
  "x": "",
  "facebook": "",
  "kontakt": "",
- "aktualizacja": "2027-01-01 19:36",
+ "aktualizacja": "2027-01-02 07:35",
  "zrodla": {
   "lech": "lechpoznan.pl",
   "lechtv": "Lech TV",
@@ -60,7 +60,8 @@
   "opis": "Portugalczyk ma na stole propozycję nowej umowy, ale minimalnie bliżej mu dziś do odejścia niż do pozostania. Mówi też, czego jeszcze chciałby z Lechem dokonać.",
   "tez": [
    "https://weszlo.com/kluczowy-pilkarz-lecha-poznan-o-swojej-przyszlosci-brutalnie-szczera-wypowiedz",
-   "https://www.meczyki.pl/newsy/pilka-nozna/lider-lecha-opusci-klub-nie-doszlismy-do-porozumienia/321829"
+   "https://www.meczyki.pl/newsy/pilka-nozna/lider-lecha-opusci-klub-nie-doszlismy-do-porozumienia/321829",
+   "https://kkslech.com/2027/01/01/media-joel-pereira-na-55-odejde-z-lecha-poznan/"
   ]
  },
  "tematy": [
@@ -88,17 +89,14 @@
  "goatcounter": "przybulgarskiej",
  "tematy_obok": [
   {
+   "url": "https://kkslech.com/2027/01/01/ligowcy-szybko-wracaja-do-treningow/",
+   "tez": []
+  },
+  {
    "url": "https://www.meczyki.pl/newsy/pilka-nozna/alez-to-bylby-pokaz-mocy-lecha-poznan-historyczny-sukces-frederiksena-tego-nikt-jeszcze-nie-dokonal/321751",
    "tez": [
     "https://kkslech.com/2026/12/31/na-chlodno-utonac-w-blasku-chwaly/",
     "https://www.lechpoznan.pl/aktualnosci,2,dziennikarskie-podsumowanie-2026-roku,48733.html"
-   ]
-  },
-  {
-   "url": "https://weszlo.com/lech-poznan-ma-skuteczny-pomysl-na-siebie-inni-moga-tylko-zazdroscic",
-   "tez": [
-    "https://gloswielkopolski.pl/zbigniew-zakrzewski-o-pracy-w-akademii-lecha-poznan-nigdy-nie-bedziemy-sciagac-zawodnikow-spoza-polski/ar/c1p2-29594385",
-    "https://przegladsportowy.onet.pl/pilka-nozna/ekstraklasa/tego-lechowi-poznan-zazdrosci-cala-pilkarska-polska-dyrektor-zdradza-zasady/jqrc18p"
    ]
   }
  ],
